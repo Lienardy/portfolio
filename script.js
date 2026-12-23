@@ -45,6 +45,10 @@ function startMarquee() {
   observer.observe(group);
   layout();
 }
+const helpDialog = document.querySelector('.lp-admin-help');
+document.querySelectorAll('.lp-admin').forEach(link => {
+  link.addEventListener('click', () => helpDialog.showModal());
+});
 startMarquee();
 (function(){
   var root=document.querySelector('.lp-root.portfolio-v3');
@@ -258,7 +262,8 @@ document.querySelectorAll('.lp-gallery').forEach(gallery => {
       card.append(note);
       continue;
     }
-    const control = button('Show photo: ' + title, '', () => {
+    const control = button('Show photo: ' + title, 'View photo ↑', () => {
+      slides[indices[0]].querySelector('img').loading = 'eager';
       show(indices[0]);
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       gallery.scrollIntoView({block:'start',behavior:reduce?'instant':'smooth'});
@@ -267,6 +272,9 @@ document.querySelectorAll('.lp-gallery').forEach(gallery => {
     control.className = 'lp-pick';
     control.setAttribute('aria-controls', gallery.id);
     card.append(control);
+    card.addEventListener('click', event => {
+      if (!event.target.closest('button, a')) control.click();
+    });
     picks.push({control, indices});
   }
   show(0);

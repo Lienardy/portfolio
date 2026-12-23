@@ -412,14 +412,48 @@ section.lp-section:has(.lp-section-head) { padding-block: clamp(48px, 5vw, 72px)
 body:has(.lp-zoom[open]) {overflow:hidden}
 @media(max-width:600px){.lp-gallery .lp-photo{height:65vw}.lp-gallery{border-radius:14px;margin-bottom:24px}}
 
-/* Each gallery card has a native button covering the full card. */
-.lp-card:has(.lp-pick) {position:relative;cursor:pointer}
+/* The button and the card both select the corresponding photo. */
+.lp-card:has(.lp-pick) {cursor:pointer}
 .lp-pick {
-  position:absolute; inset:0; width:100%; height:100%; border:0;
-  border-radius:inherit; background:transparent; cursor:pointer;
+  display:block; padding:6px 0; margin:10px 0 0; border:0; background:none;
+  font:700 14px/1.4 var(--p-font); color:#293ec9; cursor:pointer; align-self:start;
 }
+.lp-card:hover .lp-pick {text-decoration:underline;text-underline-offset:4px}
 .lp-pick:focus-visible {outline:3px solid #4054f5;outline-offset:6px}
 .lp-card:has(.lp-pick[aria-pressed="true"]) {
   border-color:#4054f5;box-shadow:5px 5px #4054f5;
 }
 .lp-no-photo {display:block;color:#565656;font:600 13px/1.5 var(--p-font);margin-top:12px}
+
+.lp-root a.lp-admin {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:7px 10px;border:1px solid #171717;border-radius:12px;
+  font-size:13px;font-weight:700;width:fit-content;color:#171717;
+}
+.lp-admin:hover,.lp-admin:focus-visible {background:#e9ebff}
+.lp-footer {align-items:center}
+.lp-admin-help {
+  width:min(400px,80vw);padding:24px;border:2px solid #171717;border-radius:20px;
+  background:#fbfaf4;box-shadow:6px 6px #171717;line-height:1.55;
+}
+.lp-admin-help h2 {margin:0;font-size:24px;letter-spacing:-.04em}
+.lp-admin-help::backdrop {background:#10182799}
+.lp-admin-help button {cursor:pointer;font:inherit;font-weight:700}
+@media(max-width:1050px) {
+  nav.lp-nav .lp-links a {padding-inline:7px!important}
+  nav.lp-nav {gap:7px}
+}
+@media(max-width:940px) {
+  nav.lp-nav {height:auto;flex-wrap:wrap}
+  nav.lp-nav .lp-links {order:3;flex:0 0 100%;justify-content:center}
+  nav.lp-nav .lp-admin {margin-left:auto}
+}
+@media(max-width:680px) {
+  .lp-footer {align-items:flex-start}
+  nav.lp-nav .lp-admin {font-size:12px;padding:7px}
+  nav.lp-nav .lp-links a {padding-inline:1px!important}
+  nav.lp-nav .lp-brand {gap:6px}
+}
+@media(max-width:410px) {
+  nav.lp-nav .lp-brand span:last-child {display:none}
+}
