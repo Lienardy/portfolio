@@ -40,10 +40,9 @@ body{margin:0;background:var(--p-paper)!important;color:var(--p-ink)!important;f
 .lp-portrait-note strong{display:block;font-size:14px}
 
 .lp-marquee{overflow:hidden;border-block:2px solid var(--p-line);background:var(--p-blue);color:#fff;padding:14px 0;white-space:nowrap;font-size:18px;font-weight:700}
-.lp-marquee span{display:block;width:max-content;animation:lp-scroll 24s linear infinite}
+.lp-marquee span{display:flex;width:max-content;}
 .lp-marquee b{color:var(--p-lime);padding:0 15px}
-@keyframes lp-scroll{to{transform:translateX(-50%)}
-}
+.lp-marquee i{font-style:normal;flex:none;display:flex;align-items:center}
 
 .lp-section{padding:88px 0;border-bottom:2px solid var(--p-line)}
 .lp-section-head{display:grid;grid-template-columns:.6fr 1.4fr;gap:36px;margin-bottom:34px;align-items:start}
@@ -133,17 +132,17 @@ body{margin:0;background:var(--p-paper)!important;color:var(--p-ink)!important;f
 
 #education .lp-school .lp-school-mark{font-size:0!important;color:transparent!important;background-color:#fff!important;background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important;flex-shrink:0}
 
-#education .lp-school:first-of-type .lp-school-mark{background-image:url("images/ASET-GSM_EMBLEM-WARNA.png")!important;background-size:155% auto!important}
+#education .lp-school[data-logo="uc"] .lp-school-mark{background-image:url("images/ASET-GSM_EMBLEM-WARNA.png")!important;background-size:155% auto!important}
 
-#education .lp-school:nth-of-type(2) .lp-school-mark{background-image:url("images/Logo_SMAN_1_BERAU.png")!important}
+#education .lp-school[data-logo="sma"] .lp-school-mark{background-image:url("images/Logo_SMAN_1_BERAU.png")!important}
 
 #education article.lp-school{position:relative!important;display:flex!important;align-items:center!important;gap:22px!important;padding:24px 26px!important;min-height:150px;box-sizing:border-box;cursor:pointer}
 
 #education article.lp-school .lp-school-mark{display:block!important;width:96px!important;height:96px!important;min-width:96px!important;flex:0 0 96px!important;box-sizing:border-box!important;border:1px solid rgba(23,23,23,.14)!important;border-radius:18px!important;background-color:#fff!important;background-position:center!important;background-repeat:no-repeat!important;box-shadow:0 2px 6px rgba(0,0,0,.06)!important}
 
-#education article.lp-school:first-of-type .lp-school-mark{background-size:145% auto!important}
+#education article.lp-school[data-logo="uc"] .lp-school-mark{background-size:145% auto!important}
 
-#education article.lp-school:nth-of-type(2) .lp-school-mark{background-size:84% auto!important}
+#education article.lp-school[data-logo="sma"] .lp-school-mark{background-size:84% auto!important}
 
 #education article.lp-school a{position:absolute!important;inset:0!important;z-index:2!important;display:block!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:inherit!important;background:transparent!important;box-shadow:none!important;font-size:0!important;line-height:0!important;color:transparent!important;text-decoration:none!important}
 
@@ -373,3 +372,7 @@ section.lp-section:has(.lp-section-head) { padding-block: clamp(48px, 5vw, 72px)
   .lp-brand span:last-child { font-size: 11px; }
   nav.lp-nav .lp-nav-cta { font-size: 11px; }
 }
+
+#education article.lp-school[data-logo="text"] .lp-school-mark{display:grid!important;color:var(--p-ink)!important;font-size:14px!important}
+.lp-card,.lp-about-copy,.lp-lead{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){.lp-marquee span{transform:translateX(100vw)}}

@@ -1,3 +1,51 @@
+// Mulai tepat di sisi kanan, kemudian ulangi satu grup tanpa jeda.
+function startMarquee() {
+  const strip = document.querySelector('.lp-marquee');
+  const track = strip.querySelector('span');
+  const words = track.textContent.split('✳').map(s => s.trim()).filter(Boolean);
+  const group = document.createElement('i');
+  for (const word of words) {
+    const star = document.createElement('b');
+    star.textContent = '✳';
+    group.append(word, star);
+  }
+  strip.setAttribute('aria-label', words.join(', '));
+  track.setAttribute('aria-hidden', 'true');
+  track.replaceChildren(group);
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let animation, width = 0, unit = 0, visible = false;
+  function layout() {
+    const w = strip.clientWidth, u = group.getBoundingClientRect().width;
+    if (!w || !u || (width === w && unit === u)) return;
+    width = w;
+    unit = u;
+    animation?.cancel();
+    track.replaceChildren(group);
+    for (let i = 0; i < Math.ceil(w/u); i++) track.append(group.cloneNode(true));
+    if (motion.matches || !visible) return;
+    const translate = x => ({transform: 'translateX(' + x + 'px)'});
+    animation = track.animate([translate(w), translate(0)], {duration:w * 12, easing:'linear', fill:'forwards'});
+    animation.onfinish = () => {
+      animation.cancel();
+      animation = track.animate([translate(0), translate(-u)], {duration:u * 12, iterations:Infinity, easing:'linear'});
+    };
+  }
+  motion.addEventListener('change', () => { width = 0; layout(); });
+  const observer = new ResizeObserver(layout);
+  const arrival = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      visible = true;
+      width = 0;
+      layout();
+      arrival.disconnect();
+    }
+  });
+  arrival.observe(strip);
+  observer.observe(strip);
+  observer.observe(group);
+  layout();
+}
+startMarquee();
 (function(){
   var root=document.querySelector('.lp-root.portfolio-v3');
   if(!root)return;
@@ -5,49 +53,6 @@
   var cards=root.querySelectorAll('.lp-event-card');
   buttons.forEach(function(button){button.addEventListener('click',function(){var filter=button.getAttribute('data-filter');buttons.forEach(function(item){item.setAttribute('aria-pressed',String(item===button));});cards.forEach(function(card){card.hidden=filter!=='all'&&card.getAttribute('data-category')!==filter;});});});
   if('IntersectionObserver'in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){root.classList.add('has-motion');var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('lp-in');observer.unobserve(entry.target);}});},{threshold:.12});root.querySelectorAll('.lp-section-head,.lp-card,.lp-contact').forEach(function(item){item.classList.add('lp-reveal');observer.observe(item);});}
-})();
-
-(function () {
-  function enhanceCertificates() {
-    const section = document.getElementById("skills");
-    if (!section) return;
-    const urls = {
-      "HTML": "https://drive.google.com/file/d/1aAV6PUvPiuCV9jPF4rI_Je-fx4w6VehR/view",
-      "CSS": "https://drive.google.com/file/d/1_1V-ovLxS2q3_-nbEfF_DhQoOZCQvoSW/view",
-      "JavaScript": "https://drive.google.com/file/d/1HGjMtMSSsP38bwE73i8tWwmgDmGi3a4M/view",
-      "Python": "https://drive.google.com/file/d/1qTCIk1XFhwkgylwU__YNNHrwe1q-V-qd/view",
-      "Introduction to Programming": "https://drive.google.com/file/d/1hHttRmFcm2F8g4yZyPlthe26oxsJelJt/view",
-      "AI Fundamentals": "https://drive.google.com/file/d/16Vq1DnJwgfcMJwrx1qDPD6KxQOdUJgKn/view",
-      "Critical Thinking in the AI Era": "https://drive.google.com/file/d/16Vq1DnJwgfcMJwrx1qDPD6KxQOdUJgKn/view"
-    };
-    section.querySelectorAll('a[href*="drive.google.com/drive/folders/"]').forEach(a => a.remove());
-    const intro = section.querySelector(".lp-section-intro");
-    if (intro) intro.textContent = "Select a certificate to view its original file in Google Drive.";
-    section.querySelectorAll(".lp-cert-card").forEach(card => {
-      const heading = card.querySelector("h3");
-      if (!heading) return;
-      const name = heading.textContent.trim();
-      const url = urls[name];
-      if (!url) return;
-      if (name === "AI Fundamentals") {
-        heading.textContent = "Critical Thinking in the AI Era";
-        const description = card.querySelector("p");
-        if (description) description.textContent = "Critical thinking skills in the AI era.";
-      }
-      let link = card.querySelector(".lp-cert-link");
-      if (!link) {
-        link = document.createElement("a");
-        link.className = "lp-cert-link";
-        card.appendChild(link);
-      }
-      link.href = url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.setAttribute("aria-label", "Open " + heading.textContent.trim() + " certificate in Google Drive");
-    });
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", enhanceCertificates, { once: true });
-  else enhanceCertificates();
 })();
 
 (function () {
@@ -63,11 +68,11 @@
     while (card.firstChild) copy.appendChild(card.firstChild);
     card.appendChild(copy);
     const label = copy.querySelector('.lp-label');
-    if (label) label.textContent = '● PLAYABLE WEB GAME';
+    if (label && label.textContent === 'Personal project · Play now') label.textContent = '● PLAYABLE WEB GAME';
     const tags = copy.querySelector('.lp-tags');
     if (tags) tags.classList.add('lp-game-tags');
     play.classList.add('lp-game-play');
-    play.textContent = 'Play Math Rush ↗';
+
     play.target = '_blank';
     play.rel = 'noopener noreferrer';
     const art = document.createElement('div');
