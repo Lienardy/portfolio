@@ -1,12 +1,12 @@
 # Portfolio Lienardy Irawan Sim
 
-Buka folder ini di Visual Studio Code. Klik dua kali index.html di File Explorer untuk melihat hasilnya di browser. Simpan perubahan dengan Ctrl+S, lalu muat ulang browser dengan Ctrl+R.
+Versi statis dari halaman Home di Elementor. Buka index.html di browser untuk pratinjau lokal. Setelah menyimpan perubahan di VS Code, muat ulang halaman browser.
 
-- index.html berisi teks profil, menu, kartu pengalaman, dan tautan kontak.
-- style.css mengatur tampilan. Ubah warna utama melalui variabel di bagian paling atas.
-- script.js memuat daftar sertifikat dan foto kegiatan di bagian awal. Salin satu entri untuk menambah gambar dan sesuaikan judul serta keterangannya.
-- images menyimpan foto, logo, dan sertifikat. Gunakan huruf besar dan kecil yang sama persis dengan nama berkas.
+- index.html memuat teks, bagian halaman, kartu pengalaman dan acara.
+- style.css mengatur warna, font, navigasi, kartu dan tampilan ponsel.
+- script.js menangani filter acara, sertifikat, tampilan Math Rush dan navigasi.
+- images memuat foto serta logo. Nama berkas harus cocok hingga huruf besar dan kecil.
 
-Untuk menambah kegiatan panitia, tambahkan juga kartu di bagian committee pada index.html. Nomor data-index mengikuti urutan foto mulai dari 0.
+Untuk mengganti tautan sertifikat, cari fungsi enhanceCertificates di script.js. Untuk menambah acara, salin satu elemen article dengan kelas lp-event-card dan gunakan data-category yang sesuai dengan data-filter pada tombol.
 
-Tidak perlu memasang paket tambahan. Font Poppins dimuat dari Google Fonts jika tersambung ke internet.
+GitHub Pages menggunakan folder utama branch main. Commit dan push ke main untuk memperbarui situs.
