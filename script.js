@@ -164,3 +164,73 @@ startMarquee();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', trackNavigation, { once: true });
   else trackNavigation();
 })();
+
+// One independent slider per gallery. Each figure remains readable without JS.
+document.querySelectorAll('.lp-gallery').forEach(gallery => {
+  const slides = [...gallery.querySelectorAll('figure')];
+  if (!slides.length) return;
+  const controls = document.createElement('div');
+  controls.className = 'lp-gallery-controls';
+  const count = document.createElement('strong');
+  count.setAttribute('aria-live', 'polite');
+  count.setAttribute('aria-atomic', 'true');
+  let current = 0;
+  function show(index) {
+    slides[current].hidden = true;
+    current = (index + slides.length) % slides.length;
+    const slide = slides[current];
+    slide.hidden = false;
+    count.textContent = (current + 1) + ' / ' + slides.length;
+    count.setAttribute('aria-label', count.textContent + ' · ' + slide.querySelector('h3').textContent);
+  }
+  function button(label, symbol, action) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', label);
+    b.textContent = symbol;
+    b.addEventListener('click', action);
+    return b;
+  }
+  const prev = button('Previous photo', '❮', () => show(current - 1));
+  const next = button('Next photo', '❯', () => show(current + 1));
+  prev.disabled = next.disabled = slides.length === 1;
+  controls.append(prev, count, next);
+  gallery.append(controls);
+  const zoom = document.createElement('dialog');
+  zoom.className = 'lp-zoom';
+  const full = document.createElement('img');
+  const close = button('Close image', '×', () => zoom.close());
+  zoom.append(full, close);
+  document.body.append(zoom);
+  zoom.addEventListener('click', e => { if (e.target === zoom) zoom.close(); });
+  zoom.addEventListener('close', () => full.removeAttribute('src'));
+  slides.forEach(slide => {
+    const image = slide.querySelector('img');
+    const open = button('Enlarge ' + image.alt, '', () => {
+      full.src = image.src;
+      full.alt = image.alt;
+      zoom.setAttribute('aria-label', image.alt);
+      zoom.showModal();
+    });
+    open.className = 'lp-photo';
+    image.replaceWith(open);
+    open.append(image);
+  });
+  gallery.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    const moveFocus = e.target.closest('.lp-photo');
+    show(current + (e.key === 'ArrowLeft' ? -1 : 1));
+    if (moveFocus) slides[current].querySelector('button').focus({preventScroll:true});
+  });
+  let origin;
+  gallery.addEventListener('touchstart', e => {origin=e.touches.length===1?e.touches[0]:null}, {passive:true});
+  gallery.addEventListener('touchend', e => {
+    if (!origin) return;
+    const dx = e.changedTouches[0].clientX - origin.clientX;
+    const dy = e.changedTouches[0].clientY - origin.clientY;
+    if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.5) show(current+(dx<0?1:-1));
+    origin = null;
+  }, {passive:true});
+  show(0);
+});
