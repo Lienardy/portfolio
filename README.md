@@ -7,6 +7,6 @@ Versi statis dari halaman Home di Elementor. Buka index.html di browser untuk pr
 - script.js menangani teks berjalan, filter acara, tampilan Math Rush dan navigasi.
 - images memuat foto serta logo. Nama berkas harus cocok hingga huruf besar dan kecil.
 
-Tautan sertifikat disimpan di masing-masing kartu pada index.html.
+Kartu sertifikat, organisasi, dan kepanitiaan menampilkan foto dalam galeri yang sama. Pilih foto di admin atau gunakan judul kartu dan foto yang sama.
 
 GitHub Pages menggunakan folder utama branch main. Commit dan push ke main untuk memperbarui situs.

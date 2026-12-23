@@ -155,13 +155,9 @@ body{margin:0;background:var(--p-paper)!important;color:var(--p-ink)!important;f
 #education article.lp-school a::after{top:12px!important;right:12px!important;font-size:15px!important}
 }
 
-#skills .lp-cert-card { position: relative !important; cursor: pointer; }
 
-#skills .lp-cert-card .lp-cert-link { position: absolute !important; inset: 0 !important; z-index: 2; display: block !important; border-radius: inherit; background: transparent !important; text-decoration: none !important; }
 
-#skills .lp-cert-link::after { content: "↗"; position: absolute; top: 16px; right: 18px; font: 18px/1 Arial, sans-serif; color: #4054f5; }
 
-#skills .lp-cert-link:focus-visible { outline: 3px solid #4054f5; outline-offset: 4px; }
 
 #experience .lp-exp-grid:has(.lp-game-feature) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 
@@ -415,3 +411,15 @@ section.lp-section:has(.lp-section-head) { padding-block: clamp(48px, 5vw, 72px)
 .lp-zoom button {position:fixed; right:14px; top:14px; border:2px solid white; font-size:30px}
 body:has(.lp-zoom[open]) {overflow:hidden}
 @media(max-width:600px){.lp-gallery .lp-photo{height:65vw}.lp-gallery{border-radius:14px;margin-bottom:24px}}
+
+/* Each gallery card has a native button covering the full card. */
+.lp-card:has(.lp-pick) {position:relative;cursor:pointer}
+.lp-pick {
+  position:absolute; inset:0; width:100%; height:100%; border:0;
+  border-radius:inherit; background:transparent; cursor:pointer;
+}
+.lp-pick:focus-visible {outline:3px solid #4054f5;outline-offset:6px}
+.lp-card:has(.lp-pick[aria-pressed="true"]) {
+  border-color:#4054f5;box-shadow:5px 5px #4054f5;
+}
+.lp-no-photo {display:block;color:#565656;font:600 13px/1.5 var(--p-font);margin-top:12px}

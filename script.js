@@ -175,10 +175,14 @@ document.querySelectorAll('.lp-gallery').forEach(gallery => {
   count.setAttribute('aria-live', 'polite');
   count.setAttribute('aria-atomic', 'true');
   let current = 0;
+  const picks = [];
   function show(index) {
     slides[current].hidden = true;
     current = (index + slides.length) % slides.length;
     const slide = slides[current];
+    for (const {control, indices} of picks) {
+      control.setAttribute('aria-pressed', String(indices.includes(current)));
+    }
     slide.hidden = false;
     count.textContent = (current + 1) + ' / ' + slides.length;
     count.setAttribute('aria-label', count.textContent + ' · ' + slide.querySelector('h3').textContent);
@@ -232,5 +236,38 @@ document.querySelectorAll('.lp-gallery').forEach(gallery => {
     if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.5) show(current+(dx<0?1:-1));
     origin = null;
   }, {passive:true});
+  const section = gallery.closest('section');
+  const normalize = text => text.trim().toLowerCase().replace(/\s+/g, ' ');
+  const titles = slides.map(slide => normalize(slide.querySelector('h3').textContent));
+  const paths = slides.map(slide => decodeURIComponent(slide.querySelector('img').getAttribute('src')));
+  gallery.id = section.id + '-gallery';
+  for (const card of section.querySelectorAll('.lp-cert-card,.lp-org-card,.lp-event-card')) {
+    const title = card.querySelector('h3').textContent;
+    const match = paths.indexOf(card.dataset.photo);
+    const sameTitle = titles.flatMap((t,i) => t === normalize(title) ? [i] : []);
+    const indices = match < 0 ? sameTitle : [match, ...sameTitle.filter(i => i !== match)];
+    if (section.id === 'skills') {
+      const number = n => String(n).padStart(2, '0');
+      card.querySelector('.lp-label').textContent = indices.length
+        ? number(indices[0] + 1) + ' / ' + number(slides.length) : '';
+    }
+    if (!indices.length) {
+      const note = document.createElement('span');
+      note.className = 'lp-no-photo';
+      note.textContent = 'No photo yet';
+      card.append(note);
+      continue;
+    }
+    const control = button('Show photo: ' + title, '', () => {
+      show(indices[0]);
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      gallery.scrollIntoView({block:'start',behavior:reduce?'instant':'smooth'});
+      slides[current].querySelector('.lp-photo').focus({preventScroll:true});
+    });
+    control.className = 'lp-pick';
+    control.setAttribute('aria-controls', gallery.id);
+    card.append(control);
+    picks.push({control, indices});
+  }
   show(0);
 });
